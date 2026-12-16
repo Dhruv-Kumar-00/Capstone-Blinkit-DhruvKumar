@@ -15,7 +15,7 @@ This project analyses delivery operations to measure compliance with a 10-minute
 - Generated the cleaned dataset as `orders_clean.csv`.
 - Created a reconciliation summary to track records before and after cleaning.
 
-**Output:** `data/orders_clean.csv`
+**Output:** `data/pandas_output/orders_clean.csv`
 
 ### 2. KPI Definition – SLA Compliance
 Defined the primary KPI to measure delivery performance.
@@ -31,6 +31,8 @@ Loaded the cleaned dataset into SQLite and wrote SQL queries to calculate:
 - Overall SLA compliance.
 - SLA compliance by city.
 - Weekly SLA compliance using SQLite's `STRFTIME('%W', ...)` function.
+
+  **Outputs:** `/01_overall_compliance,02_city_compliance,03_weekly_compliance`
 
 ### 4. Pandas Analysis – `analysis.py`
 Used Python and Pandas to independently reproduce:
