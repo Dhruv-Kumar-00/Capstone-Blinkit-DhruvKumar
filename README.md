@@ -32,7 +32,7 @@ Loaded the cleaned dataset into SQLite and wrote SQL queries to calculate:
 - SLA compliance by city.
 - Weekly SLA compliance using SQLite's `STRFTIME('%W', ...)` function.
 
-  **Outputs:** `/01_overall_compliance,02_city_compliance,03_weekly_compliance`
+  **Outputs:** `data/sql_outputs/01_overall_compliance,02_city_compliance,03_weekly_compliance`
 
 ### 4. Pandas Analysis – `analysis.py`
 Used Python and Pandas to independently reproduce:
@@ -55,7 +55,12 @@ Mapped stakeholders using an interest-versus-influence matrix and defined suitab
 
 ```text
 ├── data/
+├── pandas_output
 │   └── orders_clean.csv
+├── sql_outputs
+    ├── 01_overall_compliance.csv
+    ├── 02_city_compliance.csv
+    └── 03_weekly_compliance.csv
 ├── sql/
 │   ├── overall_compliance.sql
 │   ├── city_compliance.sql
@@ -74,5 +79,4 @@ Mapped stakeholders using an interest-versus-influence matrix and defined suitab
 - Sublime text editor
   
 
-## Project Outcome
-The project establishes a repeatable process for cleaning delivery data, measuring SLA performance, validating results using two analytical methods, and communicating findings to key operational stakeholders.
+
