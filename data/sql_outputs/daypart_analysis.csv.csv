@@ -4,3 +4,5 @@
 "Afternoon","3739","268","92.83"
 "Evening","7387","2197","70.26"
 "Night","1884","134","92.89"
+
+-- Compliance is highest during Night and lowest during Evening, indicating that delivery performance varies depending on the time of day.
