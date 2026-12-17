@@ -1,0 +1,11 @@
+city,cluster,total_orders,late_orders,compliance_percentage,cluster_rank
+Bengaluru,Whitefield,2478,633,74.46,1
+Bengaluru,Koramangala,2473,289,88.31,2
+Bengaluru,Indiranagar,2399,276,88.5,3
+Bengaluru,HSR Layout,2475,284,88.53,4
+Mumbai,Lower Parel,2534,420,83.43,1
+Mumbai,Andheri West,2466,404,83.62,2
+Mumbai,Powai,2460,402,83.66,3
+Mumbai,Bandra,2487,405,83.72,4
+,,,,,
+"Whitefield in Bengaluru stands out as the worst-performing cluster among all eight clusters, while Mumbai's four clusters have very similar compliance levels (83.43%–83.72%), making their rankings directionally useful but not particularly meaningful in terms of operational performance differences.",,,,,
