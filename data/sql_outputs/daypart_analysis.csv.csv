@@ -1,0 +1,6 @@
+"day_part","total_orders","late_orders","compliance_percentage"
+"Morning","3509","274","92.19"
+"Midday","3253","240","92.62"
+"Afternoon","3739","268","92.83"
+"Evening","7387","2197","70.26"
+"Night","1884","134","92.89"
