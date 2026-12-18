@@ -51,6 +51,52 @@ Identified five key stakeholders:
 
 Mapped stakeholders using an interest-versus-influence matrix and defined suitable communication actions. Also documented the director's Ask / Need / Build requirements.
 
+### 6. Day-Part Analysis – `sql/daypart_analysis.sql`
+Analysed SLA compliance across five day-parts: Morning, Midday, Afternoon, Evening, and Night.
+
+- Identified Evening as the weakest period, with **70.26% compliance**.
+- Observed that the other four day-parts maintained compliance above 92%.
+- Highlighted evening operations as a major area requiring improvement.
+
+**Output:** `data/sql_outputs/daypart_analysis.csv`
+
+### 7. Cluster Analysis – `sql/cluster_analysis.sql`
+Compared delivery performance across eight store clusters using order volume, late orders, and SLA compliance.
+
+- Used SQL window functions (`DENSE_RANK()`) to rank clusters within each city.
+- Identified **Whitefield (Bengaluru)** as the weakest-performing cluster, with **74.46% compliance**.
+- Compared Mumbai clusters and observed relatively small differences in their performance.
+
+**Output:** `data/sql_outputs/cluster_analysis.csv`
+
+### 8. Category Analysis – `analysis.py`
+Used Pandas to evaluate delivery compliance across product categories and identify category-specific performance gaps.
+
+- Identified **Fruits & Vegetables (80.07%)** and **Ice Cream & Frozen (83.07%)** as the two weakest categories overall.
+- Compared their performance across Bengaluru and Mumbai.
+- Analysed category performance during Evening hours versus other day-parts.
+- Found that both categories experienced a substantial decline in Evening compliance.
+
+### 9. Bottleneck Identification – `analysis.py`
+Calculated excess late orders to identify the segments contributing disproportionately to delivery delays.
+
+The analysis highlighted three major bottlenecks:
+
+- **Evening:** 1,034 excess late orders.
+- **Bengaluru – Whitefield:** 243 excess late orders.
+- **Mumbai – Fruits & Vegetables:** 195 excess late orders.
+
+These findings helped prioritise operational areas for further investigation.
+
+### 10. Statistical Evidence Check – `analysis.py`
+Used mean delivery-time differences, standard errors, and 95% confidence intervals to validate the identified bottlenecks.
+
+- Confirmed statistically meaningful differences in average delivery times for Evening, Whitefield, and Mumbai Fruits & Vegetables.
+- Compared Ice Cream & Frozen with Grocery & Staples.
+- Found that the difference between these categories was small overall and not statistically clear outside Evening hours.
+
+**Outcome:** The evidence supports prioritising evening operations, Whitefield, and Mumbai Fruits & Vegetables for operational improvement.
+
 ## Repository Structure
 
 ```text
@@ -58,13 +104,17 @@ Mapped stakeholders using an interest-versus-influence matrix and defined suitab
 ├── pandas_output
 │   └── orders_clean.csv
 ├── sql_outputs
-    ├── 01_overall_compliance.csv
-    ├── 02_city_compliance.csv
-    └── 03_weekly_compliance.csv
+|   ├── 01_overall_compliance.csv
+|   ├── 02_city_compliance.csv
+|   ├── 03_weekly_compliance.csv
+|   ├── daypart_analysis.csv
+|   └── cluster_analysis.csv
 ├── sql/
 │   ├── overall_compliance.sql
 │   ├── city_compliance.sql
-│   └── weekly_compliance.sql
+│   ├── weekly_compliance.sql
+|   ├── daypart_analysis.sql
+|   └── cluster_analysis.sql  
 ├── docs/
 │   └── stakeholder_analysis.md
 ├── clean.py
