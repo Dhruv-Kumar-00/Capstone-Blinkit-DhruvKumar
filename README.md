@@ -97,36 +97,94 @@ Used mean delivery-time differences, standard errors, and 95% confidence interva
 
 **Outcome:** The evidence supports prioritising evening operations, Whitefield, and Mumbai Fruits & Vegetables for operational improvement.
 
-## Repository Structure
+### 11. Tableau Dashboard Specification – `dashboard_spec.md`
 
-```text
+Prepared a text-based Tableau dashboard specification for regional operations heads, using the results generated from SQL and Pandas analysis.
+
+Defined five worksheets:
+
+- **Overall SLA Compliance:** Displays the overall compliance of 84.26% against the 90% target.
+- **Weekly Compliance:** Shows the weekly trend, declining from 86.51% in Week 1 to 81.26% in Week 4.
+- **Day-Part Compliance:** Highlights Evening as the weakest period with 70.26% compliance.
+- **Cluster Compliance:** Compares delivery performance across eight store clusters and highlights underperforming clusters.
+- **Category Compliance:** Compares SLA compliance across six product categories.
+
+Each worksheet includes its business question, chart type, Tableau shelf configuration, colour coding, filters, and the values displayed.
+
+### 12. Dashboard Interactivity – C2
+
+Specified interactive features to help regional operations heads explore delivery performance.
+
+- **City Filter:** Applied across all five worksheets to allow users to view Bengaluru and Mumbai performance separately.
+- **Top-N Parameter:** Created a parameter specification with an integer value of 5, a minimum of 3, and a maximum of 8.
+- The parameter limits the cluster chart to the top N clusters based on excess late orders.
+- Added three dashboard annotation specifications:
+  - **Mark Annotation:** Highlights overall SLA compliance of 84.26% against the 90% target.
+  - **Point Annotation:** Highlights Evening compliance of 70.26%.
+  - **Area Annotation:** Highlights the decline in weekly compliance from 86.51% to 81.26%.
+
+### 13. Dashboard Layout and Refresh – C3
+
+Specified the dashboard layout on a 1200 × 768 pixel canvas.
+
+- Arranged the dashboard title, filters, KPI summary, weekly trend, day-part analysis, cluster analysis, and category analysis in a logical viewing sequence.
+- Positioned the overall KPI prominently to provide an immediate understanding of delivery performance.
+- Added a key operational takeaway section to summarise the major findings.
+
+**Refresh Strategy:**
+- Recommended a scheduled daily refresh (once every 24 hours).
+- Daily updates provide sufficiently fresh information for regional operational reviews.
+- Real-time refresh was not recommended because continuous processing, frequent database queries, and additional infrastructure would increase operational costs without sufficient benefit for periodic reviews.
+
+**Output:** `dashboard_spec.md`
+
+### 14. Key Project Findings
+
+The analysis identified the following priority areas:
+
+- Overall delivery compliance is **84.26%**, below the 90% target.
+- Evening operations have the lowest compliance at **70.26%**.
+- Whitefield in Bengaluru is the weakest-performing cluster at **74.46%**.
+- Fruits & Vegetables in Mumbai has particularly low compliance at **74.34%**.
+- Statistical evidence supports prioritising these three operational bottlenecks for further investigation.
+
+The project combines data cleaning, SQL, Python, statistical analysis, stakeholder understanding, and dashboard planning to turn delivery data into actionable operational insights.
+
+**Repository Structure**
+```
+Capstone-Blinkit-DhruvKumar/
+│
 ├── data/
-├── pandas_output
-│   └── orders_clean.csv
-├── sql_outputs
-|   ├── 01_overall_compliance.csv
-|   ├── 02_city_compliance.csv
-|   ├── 03_weekly_compliance.csv
-|   ├── daypart_analysis.csv
-|   └── cluster_analysis.csv
+│   ├── pandas_output/
+│   │   └── orders_clean.csv
+│   └── sql_outputs/
+│       ├── 01_overall_compliance.csv
+│       ├── 02_city_compliance.csv
+│       ├── 03_weekly_compliance.csv
+│       ├── daypart_analysis.csv
+│       └── cluster_analysis.csv
+│
 ├── sql/
 │   ├── overall_compliance.sql
 │   ├── city_compliance.sql
 │   ├── weekly_compliance.sql
-|   ├── daypart_analysis.sql
-|   └── cluster_analysis.sql  
+│   ├── daypart_analysis.sql
+│   └── cluster_analysis.sql
+│
 ├── docs/
 │   └── stakeholder_analysis.md
+│
 ├── clean.py
 ├── analysis.py
+├── dashboard_spec.md
 └── README.md
 ```
-
 ## Tools & Technologies
 - Python
 - Pandas
 - SQLite
 - Sublime text editor
+- Chat GPT 
   
 
 
