@@ -1,4 +1,4 @@
-
+-- Question: Which cluster has the highest late-order rate?
 WITH cluster_metrics AS (
 
     SELECT
