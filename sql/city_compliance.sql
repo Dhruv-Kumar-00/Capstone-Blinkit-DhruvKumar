@@ -1,3 +1,4 @@
+-- Question: What is the SLA compliance for each city?
 SELECT
     city,
 
