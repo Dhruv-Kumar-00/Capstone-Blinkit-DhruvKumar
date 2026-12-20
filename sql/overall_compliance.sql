@@ -1,3 +1,4 @@
+-- Question: What is the overall 10-minute delivery SLA compliance across all delivered orders?
 SELECT
     COUNT(*) AS total_delivered_orders,
     SUM(CASE WHEN delivery_minutes <= 10 THEN 1 ELSE 0 END) AS compliant_orders,
