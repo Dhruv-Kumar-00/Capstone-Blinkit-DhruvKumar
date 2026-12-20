@@ -13,7 +13,7 @@ from pathlib import Path
 # Change the raw filename here if needed
 RAW_FILE = "orders_raw.csv"
 STORES_FILE = "dark_stores.csv"
-OUTPUT_FILE = "data/pandas_output/orders_clean.csv"
+OUTPUT_FILE = "data/pandas_output/clean.csv"
 
 
 def is_test_order(df):
