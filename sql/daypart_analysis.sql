@@ -1,4 +1,4 @@
-
+-- Question: Which day-part has the lowest SLA compliance?
 SELECT
     CASE
         WHEN CAST(STRFTIME('%H', order_ts) AS INTEGER) BETWEEN 7 AND 10
