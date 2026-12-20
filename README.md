@@ -150,10 +150,54 @@ The analysis identified the following priority areas:
 
 The project combines data cleaning, SQL, Python, statistical analysis, stakeholder understanding, and dashboard planning to turn delivery data into actionable operational insights.
 
+### 15. AI-Assisted Data Audit – D1
+
+Created a reusable AI prompt to perform an initial audit of the raw orders dataset (`orders_raw.csv`).
+
+- Designed a structured prompt with four parts: Task, Context, Constraints, and Output Format.
+- Instructed the AI to inspect the dataset structure, column profiles, date range, and data-quality issues.
+- Required calculations to be supported by code rather than assumptions.
+- Included instructions to identify missing information and ask questions where the data was insufficient.
+
+**Output:** `ai/prompt_library.md`
+
+### 16. D2 – Audit a Draft
+
+Reviewed an AI-generated draft containing eight incorrect or unsupported claims about the delivery dataset.
+
+- Verified the raw order count, date range, city-wise figures, and delivery-time statistics.
+- Identified errors related to test records and inconsistent city names.
+- Highlighted an invented customer satisfaction metric because the dataset does not contain a satisfaction column.
+- Corrected the weekly compliance calculation and identified unsupported claims about rider shortages and cluster closures.
+- Provided SQL queries and Pandas code to verify the corrections.
+
+**Output:** `ai/draft_audit.md`
+
+**Outcome:** Demonstrated the importance of validating AI-generated insights against the actual dataset and supporting calculations.
+
+### 17. Reusable Python Pipeline – D3
+
+Created `pipeline.py` to combine data cleaning, reconciliation, and SLA analysis into a single reproducible workflow.
+
+The pipeline contains three main functions:
+
+- **`clean(raw, stores)`:** Removes duplicate and test records, standardises city information using the store reference dataset, and adds cluster details.
+- **`check(raw, clean)`:** Prints a reconciliation summary showing raw rows, duplicates removed, test orders removed, clean rows, cancelled orders, and delivered orders.
+- **`summarize(clean)`:** Prints overall SLA compliance, city-wise compliance, and identifies the worst-performing cluster.
+
+The raw dataset filename is defined in one place within the script, making it easier to update the input file when required.
+
+Running `python pipeline.py` reproduces the data-cleaning reconciliation and the main overall and city-wise SLA analysis results. It also generates the cleaned dataset.
+
+**Output:** `pipeline.py` and `data/pandas_output/orders_clean.csv`
+
+**Outcome:** Improved reproducibility by combining the main cleaning and analysis steps into one Python script.
 **Repository Structure**
 ```
 Capstone-Blinkit-DhruvKumar/
-│
+├── ai/
+|   ├── draft_audit.md
+|   └── prompt_library.md
 ├── data/
 │   ├── pandas_output/
 │   │   └── orders_clean.csv
@@ -163,21 +207,22 @@ Capstone-Blinkit-DhruvKumar/
 │       ├── 03_weekly_compliance.csv
 │       ├── daypart_analysis.csv
 │       └── cluster_analysis.csv
-│
+├── docs/
+│   └── stakeholder_analysis.md
 ├── sql/
 │   ├── overall_compliance.sql
 │   ├── city_compliance.sql
 │   ├── weekly_compliance.sql
 │   ├── daypart_analysis.sql
 │   └── cluster_analysis.sql
-│
-├── docs/
-│   └── stakeholder_analysis.md
-│
-├── clean.py
+├── README.md
 ├── analysis.py
+├── clean.py
+├── dark_store.csv
 ├── dashboard_spec.md
-└── README.md
+├── orders_raw.csv
+└── pipeline.py
+
 ```
 ## Tools & Technologies
 - Python
