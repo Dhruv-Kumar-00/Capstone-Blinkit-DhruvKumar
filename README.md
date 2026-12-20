@@ -208,6 +208,9 @@ Capstone-Blinkit-DhruvKumar/
 │       ├── daypart_analysis.csv
 │       └── cluster_analysis.csv
 ├── docs/
+|   ├── E1_manager_explainer.md
+|   ├── E2_decision_memo.md
+|   ├── E3_index_analysis.md
 │   └── stakeholder_analysis.md
 ├── sql/
 │   ├── overall_compliance.sql
@@ -215,11 +218,13 @@ Capstone-Blinkit-DhruvKumar/
 │   ├── weekly_compliance.sql
 │   ├── daypart_analysis.sql
 │   └── cluster_analysis.sql
+├── AI_LOG.md
 ├── README.md
 ├── analysis.py
 ├── clean.py
 ├── dark_store.csv
 ├── dashboard_spec.md
+├── make_data.py
 ├── orders_raw.csv
 └── pipeline.py
 
