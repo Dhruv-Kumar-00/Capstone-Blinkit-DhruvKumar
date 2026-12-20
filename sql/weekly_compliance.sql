@@ -1,3 +1,4 @@
+-- Question: How does SLA compliance change across the four weeks?
 SELECT
     CASE CAST(STRFTIME('%W', order_ts) AS INTEGER)
         WHEN 44 THEN 'Week 1'
