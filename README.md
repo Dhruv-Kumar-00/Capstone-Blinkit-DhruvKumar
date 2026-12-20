@@ -7,7 +7,7 @@ This project analyses delivery operations to measure compliance with a 10-minute
 
 ## Project Workflow
 
-### 1. Data Cleaning – `clean.py`
+### 1. Data Cleaning – `clean.py` - A1
 - Loaded the raw orders dataset (`orders_raw.csv`) and store reference dataset (`dark_stores.csv`).
 - Removed duplicate records and test orders.
 - Standardised city names using the official store reference data.
@@ -17,7 +17,7 @@ This project analyses delivery operations to measure compliance with a 10-minute
 
 **Output:** `data/pandas_output/orders_clean.csv`
 
-### 2. KPI Definition – SLA Compliance
+### 2. KPI Definition – SLA Compliance - A2
 Defined the primary KPI to measure delivery performance.
 
 - **KPI:** 10-Minute SLA Compliance
@@ -26,7 +26,7 @@ Defined the primary KPI to measure delivery performance.
 - **Starting Performance:** 84.26%
 - **SLA Threshold:** 10 minutes or less.
 
-### 3. SQL Analysis – `sql/`
+### 3. SQL Analysis – `sql/` - A3
 Loaded the cleaned dataset into SQLite and wrote SQL queries to calculate:
 - Overall SLA compliance.
 - SLA compliance by city.
@@ -34,14 +34,14 @@ Loaded the cleaned dataset into SQLite and wrote SQL queries to calculate:
 
   **Outputs:** `data/sql_outputs/01_overall_compliance,02_city_compliance,03_weekly_compliance`
 
-### 4. Pandas Analysis – `analysis.py`
+### 4. Pandas Analysis – `analysis.py` - A3
 Used Python and Pandas to independently reproduce:
 - Overall SLA compliance.
 - City-wise SLA compliance.
 
 Compared the Pandas results with the SQL outputs to verify that both methods produced matching figures.
 
-### 5. Stakeholder Analysis – `docs/`
+### 5. Stakeholder Analysis – `docs/` - A4
 Identified five key stakeholders:
 - Regional Operations Director
 - City Operations Heads
@@ -51,7 +51,7 @@ Identified five key stakeholders:
 
 Mapped stakeholders using an interest-versus-influence matrix and defined suitable communication actions. Also documented the director's Ask / Need / Build requirements.
 
-### 6. Day-Part Analysis – `sql/daypart_analysis.sql`
+### 6. Day-Part Analysis – `sql/daypart_analysis.sql` - B1
 Analysed SLA compliance across five day-parts: Morning, Midday, Afternoon, Evening, and Night.
 
 - Identified Evening as the weakest period, with **70.26% compliance**.
@@ -60,7 +60,7 @@ Analysed SLA compliance across five day-parts: Morning, Midday, Afternoon, Eveni
 
 **Output:** `data/sql_outputs/daypart_analysis.csv`
 
-### 7. Cluster Analysis – `sql/cluster_analysis.sql`
+### 7. Cluster Analysis – `sql/cluster_analysis.sql`- B2
 Compared delivery performance across eight store clusters using order volume, late orders, and SLA compliance.
 
 - Used SQL window functions (`DENSE_RANK()`) to rank clusters within each city.
@@ -69,7 +69,7 @@ Compared delivery performance across eight store clusters using order volume, la
 
 **Output:** `data/sql_outputs/cluster_analysis.csv`
 
-### 8. Category Analysis – `analysis.py`
+### 8. Category Analysis – `analysis.py` - B3
 Used Pandas to evaluate delivery compliance across product categories and identify category-specific performance gaps.
 
 - Identified **Fruits & Vegetables (80.07%)** and **Ice Cream & Frozen (83.07%)** as the two weakest categories overall.
@@ -77,7 +77,7 @@ Used Pandas to evaluate delivery compliance across product categories and identi
 - Analysed category performance during Evening hours versus other day-parts.
 - Found that both categories experienced a substantial decline in Evening compliance.
 
-### 9. Bottleneck Identification – `analysis.py`
+### 9. Bottleneck Identification – `analysis.py` - B4
 Calculated excess late orders to identify the segments contributing disproportionately to delivery delays.
 
 The analysis highlighted three major bottlenecks:
@@ -88,7 +88,7 @@ The analysis highlighted three major bottlenecks:
 
 These findings helped prioritise operational areas for further investigation.
 
-### 10. Statistical Evidence Check – `analysis.py`
+### 10. Statistical Evidence Check – `analysis.py` - B5
 Used mean delivery-time differences, standard errors, and 95% confidence intervals to validate the identified bottlenecks.
 
 - Confirmed statistically meaningful differences in average delivery times for Evening, Whitefield, and Mumbai Fruits & Vegetables.
@@ -97,7 +97,7 @@ Used mean delivery-time differences, standard errors, and 95% confidence interva
 
 **Outcome:** The evidence supports prioritising evening operations, Whitefield, and Mumbai Fruits & Vegetables for operational improvement.
 
-### 11. Tableau Dashboard Specification – `dashboard_spec.md`
+### 11. Tableau Dashboard Specification – `dashboard_spec.md` - C1
 
 Prepared a text-based Tableau dashboard specification for regional operations heads, using the results generated from SQL and Pandas analysis.
 
