@@ -225,11 +225,11 @@ Capstone-Blinkit-DhruvKumar/
 
 ```
 ## Tools & Technologies
-- Python
-- Pandas
+- Python (Google Colab)
+- Pandas (Google Colab)
 - SQLite
 - Sublime text editor
 - Chat GPT 
-  
+- Docs (Google Docs)
 
 
